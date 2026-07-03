@@ -1,0 +1,60 @@
+# BharatADAS System Configuration
+
+system:
+  device: "cpu" # Options: "cpu", "cuda", "mps" (Raspberry Pi will run on "cpu")
+  debug_mode: true
+
+camera:
+  source: 0 # Webcam index (0) or path to test video file
+  fps_limit: 15
+  width: 640
+  height: 480
+
+yolo:
+  model_path: "models/best.pt" # Path to trained model
+  fallback_model_path: "models/yolov8n.pt" # Path to base model
+  conf_threshold: 0.45 # Minimum detection confidence
+  iou_threshold: 0.45
+
+ocr:
+  languages: ["en", "hi", "ta"] # Supported languages: English, Hindi, Tamil
+  conf_threshold: 0.50 # OCR word confidence threshold
+  preprocessing:
+    denoise: true
+    binarize: true
+    scale_factor: 1.5
+
+gps:
+  port: "COM3" # Windows serial port (e.g. COM3) or Linux serial port (e.g. /dev/ttyAMA0)
+  baudrate: 9600
+  timeout: 1.0
+  use_mock: true # Fallback to simulation if hardware not present
+  mock_route:
+    # Simulates driving in Bengaluru, near IISc & Kempegowda area
+    - latitude: 13.0135
+      longitude: 77.5678
+      heading: "North"
+    - latitude: 13.0145
+      longitude: 77.5685
+      heading: "North-East"
+    - latitude: 13.0152
+      longitude: 77.5692
+      heading: "East"
+    - latitude: 13.0160
+      longitude: 77.5701
+      heading: "East"
+    - latitude: 13.0168
+      longitude: 77.5710
+      heading: "East-North"
+
+voice:
+  rate: 150 # Words per minute (120-180 suitable for driving alerts)
+  volume: 1.0 # 0.0 to 1.0
+  voice_index: 0 # Native language/system voice selection
+
+database:
+  db_path: "database/bharatadas.db"
+
+logging:
+  log_dir: "logs"
+  csv_filename: "detection_logs.csv"

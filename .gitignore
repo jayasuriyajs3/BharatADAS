@@ -1,0 +1,28 @@
+# Python Virtual Environment
+venv/
+.env
+
+# Pytest & Caches
+.pytest_cache/
+__pycache__/
+*.pyc
+
+# Local Model Weights & Training Runs
+runs/
+*.whl
+
+# Datasets (Exclude raw images & labels to prevent large file commit rejects)
+dataset/train/
+dataset/val/
+dataset/valid/
+dataset/test/
+dataset/*.cache
+
+# Local SQLite databases & CSV Logs
+database/bharatadas.db
+logs/
+*.csv
+
+# OS metadata
+.DS_Store
+Thumbs.db
